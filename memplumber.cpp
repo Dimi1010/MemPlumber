@@ -455,12 +455,12 @@ namespace memplumber
 			Logger logger{ stdout };
 		};
 
-		bool g_TrackingEnabled = false;
+		std::atomic<bool> g_TrackingEnabled = false;
 #ifdef MEMPLUMBER_COLLECT_STATIC_VAR_DATA
-		bool g_ProgramStarted = false;
+		std::atomic<bool> g_ProgramStarted = false;
 #else
-		bool g_ProgramStarted = true;  // If static variable data collection is not enabled, we consider the program as
-		                               // started from the beginning
+		std::atomic<bool> g_ProgramStarted = true;  // If static variable data collection is not enabled, we consider the program as
+		                                            // started from the beginning
 #endif  // MEMPLUMBER_COLLECT_STATIC_VAR_DATA
 
 		GlobalLogger globalLogger{};
