@@ -459,8 +459,8 @@ namespace memplumber
 #ifdef MEMPLUMBER_COLLECT_STATIC_VAR_DATA
 		std::atomic<bool> g_ProgramStarted = false;
 #else
-		std::atomic<bool> g_ProgramStarted = true;  // If static variable data collection is not enabled, we consider the program as
-		                                            // started from the beginning
+		std::atomic<bool> g_ProgramStarted = true;  // If static variable data collection is not enabled, we consider
+		                                            // the program as started from the beginning
 #endif  // MEMPLUMBER_COLLECT_STATIC_VAR_DATA
 
 		GlobalLogger globalLogger{};
@@ -471,16 +471,21 @@ namespace memplumber
 
 		AllocationManager* getCurrentAllocationManager()
 		{
-			if (g_ProgramStarted)
+			// Tracking is always considered enabled for static variable allocations before the program starts.
+			if (!g_ProgramStarted)
+			{
+#ifdef MEMPLUMBER_COLLECT_STATIC_VAR_DATA
+				return &staticAllocManager;
+#else
+				return nullptr;
+#endif  // MEMPLUMBER_COLLECT_STATIC_VAR_DATA
+			}
+
+			if (g_TrackingEnabled)
 			{
 				return &runtimeAllocManager;
 			}
-
-#ifdef MEMPLUMBER_COLLECT_STATIC_VAR_DATA
-			return &staticAllocManager;
-#else
 			return nullptr;
-#endif  // MEMPLUMBER_COLLECT_STATIC_VAR_DATA
 		}
 	}  // namespace
 
@@ -630,7 +635,7 @@ namespace memplumber
 void* operator new(std::size_t size, const char* file, int line)
 {
 	return memplumber::allocateMemory(memplumber::getCurrentAllocationManager(), size, file, line,
-	                                &memplumber::globalLogger.logger);
+	                                  &memplumber::globalLogger.logger);
 }
 
 void* operator new[](std::size_t size, const char* file, int line)
@@ -642,7 +647,7 @@ void* operator new[](std::size_t size, const char* file, int line)
 void* operator new(std::size_t size, const char* file, int line, std::nothrow_t) noexcept
 {
 	return memplumber::allocateMemory(std::nothrow, memplumber::getCurrentAllocationManager(), size, file, line,
-	                                &memplumber::globalLogger.logger);
+	                                  &memplumber::globalLogger.logger);
 }
 
 void* operator new[](std::size_t size, const char* file, int line, std::nothrow_t) noexcept
