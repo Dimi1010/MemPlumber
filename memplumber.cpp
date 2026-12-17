@@ -667,14 +667,14 @@ void* operator new(size_t size)
 	return operator new(size, getCaller(), 0);
 }
 
-void* operator new(size_t size, const std::nothrow_t&) noexcept
+void* operator new(size_t size, const std::nothrow_t& nt) noexcept
 {
-	return operator new(size, getCaller(), 0);
+	return operator new(size, getCaller(), 0, nt);
 }
 
-void* operator new[](size_t size, const std::nothrow_t&) noexcept
+void* operator new[](size_t size, const std::nothrow_t& nt) noexcept
 {
-	return operator new[](size, getCaller(), 0);
+	return operator new[](size, getCaller(), 0, nt);
 }
 
 void operator delete(void* pointer)
@@ -703,12 +703,12 @@ void operator delete[](void* pointer, const char* file, int line)
 }
 
 // TODO: Validate these calls?
-void operator delete(void* pointer, const std::nothrow_t&) noexcept
+void operator delete(void* pointer, const std::nothrow_t& nt) noexcept
 {
-	operator delete(pointer);
+	operator delete(pointer, nt);
 }
 
-void operator delete[](void* pointer, const std::nothrow_t&) noexcept
+void operator delete[](void* pointer, const std::nothrow_t& nt) noexcept
 {
-	operator delete(pointer, std::nothrow);
+	operator delete(pointer, nt);
 }
