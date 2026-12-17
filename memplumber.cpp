@@ -136,7 +136,7 @@ namespace memplumber
 			template <typename... Args> static void staticLogError(Logger* logger, const char* format, Args&&... args)
 			{
 				Logger errLogger{ stderr, true };
-				if (logger != nullptr)
+				if (logger == nullptr)
 				{
 					logger = &errLogger;
 				}
