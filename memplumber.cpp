@@ -656,7 +656,7 @@ void* operator new[](std::size_t size, const char* file, int line, std::nothrow_
 }
 
 // Deallocation versions
-void operator delete(void* pointer, const char* file, int line)
+void operator delete(void* pointer, const char* file, int line) noexcept
 {
 	memplumber::deallocateMemory(std::nothrow, pointer, &memplumber::globalLogger.logger);
 }
@@ -682,12 +682,12 @@ void* operator new[](size_t size, const std::nothrow_t& nt) noexcept
 	return operator new[](size, getCaller(), 0, nt);
 }
 
-void operator delete(void* pointer)
+void operator delete(void* pointer) noexcept
 {
 	operator delete(pointer, __FILE__, __LINE__);
 }
 
-void operator delete(void* pointer, std::size_t size)
+void operator delete(void* pointer, std::size_t size) noexcept
 {
 	operator delete(pointer, __FILE__, __LINE__);
 }
@@ -697,12 +697,12 @@ void operator delete[](void* pointer) noexcept
 	operator delete(pointer, __FILE__, __LINE__);
 }
 
-void operator delete[](void* pointer, std::size_t size)
+void operator delete[](void* pointer, std::size_t size) noexcept
 {
 	operator delete(pointer, __FILE__, __LINE__);
 }
 
-void operator delete[](void* pointer, const char* file, int line)
+void operator delete[](void* pointer, const char* file, int line) noexcept
 {
 	operator delete(pointer, file, line);
 }

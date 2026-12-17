@@ -7,8 +7,8 @@
 // Prototypes
 void* operator new(std::size_t size, const char* file, int line);
 void* operator new[](std::size_t size, const char* file, int line);
-void operator delete(void* pointer, const char* file, int line);
-void operator delete[](void* pointer, const char* file, int line);
+void operator delete(void* pointer, const char* file, int line) noexcept;
+void operator delete[](void* pointer, const char* file, int line) noexcept;
 
 // required for Windows compilers only
 #if defined(_WIN32) || defined(WIN32) || defined(_WIN64) || defined(WIN64)
