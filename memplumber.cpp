@@ -707,13 +707,12 @@ void operator delete[](void* pointer, const char* file, int line) noexcept
 	operator delete(pointer, file, line);
 }
 
-// TODO: Validate these calls?
 void operator delete(void* pointer, const std::nothrow_t& nt) noexcept
 {
-	operator delete(pointer);
+	operator delete(pointer, __FILE__, __LINE__);
 }
 
 void operator delete[](void* pointer, const std::nothrow_t& nt) noexcept
 {
-	operator delete(pointer);
+	operator delete(pointer, __FILE__, __LINE__);
 }

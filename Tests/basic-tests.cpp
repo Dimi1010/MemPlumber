@@ -73,6 +73,70 @@ TEST_CASE(BasicTest)
 	STOP_TEST;
 }
 
+TEST_CASE(PlacementNewInitFailure)
+{
+	struct InitFailureClass
+	{
+		char payload[4];
+		InitFailureClass()
+		{
+			throw std::runtime_error("Initialization failed");
+		}
+	};
+
+	constexpr char const* logFileName = "placementnew_initfailure.log";
+	START_TEST_DUMP_TO_FILE(logFileName, false);
+
+	// Use a non-throwing placement new to allocate memory for InitFailureClass
+	InitFailureClass* obj = nullptr;
+	try
+	{
+		obj = new (std::nothrow) InitFailureClass();
+	}
+	catch (const std::runtime_error&)
+	{}
+	TEST_ASSERT_EQUAL(obj, nullptr);
+
+	STOP_TEST;
+
+	// Two lines should be written in the file:
+	// - Allocation of InitFailureClass
+	// - Deallocation of InitFailureClass due to the constructor throwing an exception
+	TEST_ASSERT_EQUAL(countLinesInFile(logFileName), 2);
+}
+
+TEST_CASE(NonAllocPlacementNewInitFailure)
+{
+	struct InitFailureClass
+	{
+		char payload[4];
+
+		InitFailureClass()
+		{
+			throw std::runtime_error("Initialization failed");
+		}
+	};
+
+	constexpr char const* logFileName = "nonalloc_placementnew_initfailure.log";
+
+	START_TEST_DUMP_TO_FILE(logFileName, false);
+
+	char buffer[sizeof(InitFailureClass)];
+	InitFailureClass* obj = nullptr;
+	try
+	{
+		obj = new (buffer) InitFailureClass();
+	}
+	catch (const std::runtime_error& e)
+	{}  // Expected exception, do nothing
+	TEST_ASSERT_EQUAL(obj, nullptr);
+
+	STOP_TEST;
+
+	// No lines should be written in the file since no memory was allocated
+	TEST_ASSERT_EQUAL(countLinesInFile(logFileName), 0);
+}
+
 TEST_CASE(MultipleAllocations)
 {
 
@@ -200,6 +264,8 @@ int MAIN(int argc, char* argv[])
 	START_RUNNING_TESTS;
 
 	RUN_TEST(BasicTest);
+	RUN_TEST(PlacementNewInitFailure);
+	RUN_TEST(NonAllocPlacementNewInitFailure);
 
 #if !defined _MSC_VER || !defined _DEBUG
 	RUN_TEST(MultipleAllocations);
