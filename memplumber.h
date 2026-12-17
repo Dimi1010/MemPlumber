@@ -118,6 +118,8 @@ public:
 	static void stop()
 	{
 		memplumber::stopTracking();
+		// Legacy behavior: reset logging to default state (stdout, no verbose)
+		memplumber::configureLogging(false, "", false); 
 	}
 
 	/**
@@ -128,6 +130,8 @@ public:
 	{
 		memplumber::stopTracking();
 		memplumber::dropTrackingData();
+		// Legacy behavior: reset logging to default state (stdout, no verbose)
+		memplumber::configureLogging(false, "", false);
 	}
 
 	/**
