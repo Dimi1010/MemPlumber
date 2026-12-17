@@ -22,7 +22,7 @@ TEST_CASE(MultiLibTest)
 	STOP_TEST;
 }
 
-#ifdef COLLECT_STATIC_VAR_DATA
+#ifdef MEMPLUMBER_COLLECT_STATIC_VAR_DATA
 #	define MAIN tests_main
 #else
 #	define MAIN main
@@ -43,6 +43,6 @@ int MAIN(int argc, char* argv[])
 	END_RUNNING_TESTS;
 }
 
-#ifdef COLLECT_STATIC_VAR_DATA
+#ifdef MEMPLUMBER_COLLECT_STATIC_VAR_DATA
 MEMPLUMBER_MAIN(tests_main);
 #endif

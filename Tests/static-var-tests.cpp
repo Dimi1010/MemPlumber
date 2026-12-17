@@ -97,7 +97,7 @@ TEST_CASE(StaticVarsDumpToFile)
 	TEST_ASSERT_EQUAL(countLinesInFile("staticvarsdump.log"), 4);
 }
 
-#ifdef COLLECT_STATIC_VAR_DATA
+#ifdef MEMPLUMBER_COLLECT_STATIC_VAR_DATA
 int tests_main(int argc, char* argv[])
 {
 
@@ -115,9 +115,9 @@ int main(int argc, char* argv[])
 {
 	START_RUNNING_TESTS;
 
-	SKIP_TEST(StaticVarTest, "Library is not compiled with -DCOLLECT_STATIC_VAR_DATA flag");
-	SKIP_TEST(StaticVarsDumpToFile, "Library is not compiled with -DCOLLECT_STATIC_VAR_DATA flag");
+	SKIP_TEST(StaticVarTest, "Library is not compiled with -DMEMPLUMBER_COLLECT_STATIC_VAR_DATA flag");
+	SKIP_TEST(StaticVarsDumpToFile, "Library is not compiled with -DMEMPLUMBER_COLLECT_STATIC_VAR_DATA flag");
 
 	END_RUNNING_TESTS;
 }
-#endif  // COLLECT_STATIC_VAR_DATA
+#endif  // MEMPLUMBER_COLLECT_STATIC_VAR_DATA

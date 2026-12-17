@@ -553,11 +553,11 @@ namespace memplumber
 
 	MemoryState getStaticMemoryState()
 	{
-#ifdef COLLECT_STATIC_VAR_DATA
+#ifdef MEMPLUMBER_COLLECT_STATIC_VAR_DATA
 		return staticAllocManager.getMemoryState();
 #else
 		return MemoryState{ 0, 0, 0, 0 };
-#endif  // COLLECT_STATIC_VAR_DATA
+#endif  // MEMPLUMBER_COLLECT_STATIC_VAR_DATA
 	}
 
 	MemoryState dumpMemoryState(bool verbose, const char* file, bool append)
